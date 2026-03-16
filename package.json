@@ -1,0 +1,21 @@
+{
+  "name": "performance-ai-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Performance Agent – single command runs backend + frontend.",
+  "scripts": {
+    "dev": "node scripts/kill-ports.js && concurrently -n fe,be,web,desk -c blue,green,cyan,magenta \"npm run dev --prefix frontend\" \"wait-on http://localhost:5173 -t 30000 && npm run dev:server --prefix backend\" \"wait-on http://localhost:4000 -t 60000 && node scripts/open-browser.js\" \"wait-on http://localhost:4000 -t 60000 && (npm run start --prefix desktop || true)\"",
+    "dev:server": "concurrently -n fe,be -c blue,green \"npm run dev --prefix frontend\" \"wait-on http://localhost:5173 -t 30000 && npm run dev:server --prefix backend\"",
+    "install:all": "npm install && npm install --prefix frontend && npm install --prefix backend && npm install --prefix desktop",
+    "desktop": "npm run start --prefix desktop",
+    "install:desktop": "npm install --prefix desktop",
+    "build:desktop": "npm run dist --prefix desktop",
+    "build:desktop:mac": "npm run dist:mac --prefix desktop",
+    "build:desktop:win": "npm run dist:win --prefix desktop",
+    "build:desktop:win:save": "npm run dist:win --prefix desktop && node scripts/copy-win-to-windows.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "wait-on": "^8.0.0"
+  }
+}

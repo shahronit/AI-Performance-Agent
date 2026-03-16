@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>AI Performance Agent</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>AI Performance Agent</h1>
+
+      <div class="card-header-row">
+        <h2>High-level test request</h2>
+        <button id="resetConfigBtn" class="secondary-btn reset-btn hidden" title="Clear flows and results">Reset Test Config</button>
+      </div>
+
+      <label>Base / target URL</label>
+      <input id="baseUrl" type="url" placeholder="https://your-app.com" />
+
+      <label>Basic user journey (free text)</label>
+      <textarea id="journey" rows="3" placeholder="e.g. Home, then categories, then product, add to cart"></textarea>
+
+      <label>Test goal</label>
+      <select id="testGoal">
+        <option value="SMOKE">Smoke Test</option>
+        <option value="LOAD">Load Test</option>
+        <option value="NORMAL_LOAD">Normal Load Test</option>
+        <option value="PEAK">Peak Test</option>
+        <option value="STRESS">Stress Test</option>
+      </select>
+
+      <div id="getFlowsGroup" class="action-group">
+        <p class="action-label">Get flows (choose one)</p>
+        <div class="button-row">
+          <button id="discoverBtn">Discover flows from journey</button>
+          <button id="startRecordingBtn" class="primary-btn-alt">Start flow recording</button>
+        </div>
+        <p class="hint-inline">Discover: agent navigates from journey. Record: you browse; extension captures URLs.</p>
+      </div>
+
+      <div id="recordingGroup" class="recording-active-notice action-group hidden">
+        <p>Recording… <strong id="recordingCount">0</strong> URL(s) captured.</p>
+        <button id="stopRecordingBtn">Stop and use flows</button>
+      </div>
+
+      <details id="confirmFlowsDetails" class="confirm-flows-details hidden">
+        <summary>Confirm flows for this journey (<span id="flowsCount">0</span>)</summary>
+        <p class="hint">Select the flows you want to include in the performance test.</p>
+        <div id="flowsList"></div>
+        <button id="runBtn">Run test with selected flows</button>
+      </details>
+
+      <div id="status" class="status"></div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
